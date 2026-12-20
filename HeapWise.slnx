@@ -3,6 +3,7 @@
     <Project Path="lab/NativeMemoryLab/NativeMemoryLab.csproj" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/HeapWise.Cli/HeapWise.Cli.csproj" />
     <Project Path="src/HeapWise.Collectors/HeapWise.Collectors.csproj" />
     <Project Path="src/HeapWise.Core/HeapWise.Core.csproj" />
   </Folder>
