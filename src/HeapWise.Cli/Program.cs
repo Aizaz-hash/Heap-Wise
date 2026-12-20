@@ -8,14 +8,13 @@ using var client = new Kubernetes(config);
 var reader = new WorkloadReader(client);
 var workload = await reader.ReadAsync(WorkloadKind.StatefulSet, "heapwise-lab", "memlab-stateful");
 
-Console.WriteLine(workload.Id);
-Console.WriteLine($"Replicas: {workload.Replicas}");
+var podReader = new PodReader(client);
+var podContainers = await podReader.ReadAsync(workload);
 
-foreach (var container in workload.Containers)
+foreach (var podContainer in podContainers)
 {
-    Console.WriteLine($"Container: {container.Name} ({container.Image})");
-    Console.WriteLine($"  Memory request: {container.Resources.MemoryRequestBytes?.ToString() ?? "not set"}");
-    Console.WriteLine($"  Memory limit:   {container.Resources.MemoryLimitMegabytes} MB");
-    Console.WriteLine($"  CPU limit:      {container.Resources.CpuLimitCores?.ToString() ?? "not set"}");
-    Console.WriteLine($"  GC mode:        {container.Gc.Mode?.ToString() ?? "not set"}");
+    Console.WriteLine($"Pod: {podContainer.PodName}");
+    Console.WriteLine($"  Memory request: {podContainer.Spec.Resources.MemoryRequestBytes?.ToString() ?? "not set"}");
+    Console.WriteLine($"  Restarts:       {podContainer.RestartCount}");
+    Console.WriteLine($"  OOMKilled:      {podContainer.WasOomKilled}");
 }
