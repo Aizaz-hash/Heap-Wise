@@ -12,10 +12,17 @@ public static class GCKnowledgeBase
         [10] = Create(10, datasEnabled: true),
     };
 
-    public static GCDefaults? ForVersion(int dotNetMajor) => ByVersion.GetValueOrDefault(dotNetMajor);
+    public static GCDefaults? ForVersion(int dotNetMajor)
+    {
+        return ByVersion.GetValueOrDefault(dotNetMajor);
+    }
 
-    private static GCDefaults Create(int dotNetMajor, bool datasEnabled) => new( dotNetMajor,
-        new Sourced<int>(75, GcConfig + "#heap-hard-limit-percent"),
-        new Sourced<long>(20L * 1024 * 1024, GcConfig + "#heap-hard-limit"),
-        new Sourced<bool>(datasEnabled, Datas));
+    private static GCDefaults Create(int dotNetMajor, bool datasEnabled)
+    {
+        return new GCDefaults(
+            dotNetMajor,
+            new Sourced<int>(75, GcConfig + "#heap-hard-limit-percent"),
+            new Sourced<long>(20L * 1024 * 1024, GcConfig + "#heap-hard-limit"),
+            new Sourced<bool>(datasEnabled, Datas));
+    }
 }

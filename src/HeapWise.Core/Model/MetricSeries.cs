@@ -2,7 +2,16 @@
 
 public sealed record MetricSeries(string Name, IReadOnlyList<MetricSample> Samples)
 {
-    public double? Max() => Samples.Count == 0 ? null : Samples.Max(s => s.Value);
+    public double? Max()
+    {
+        if (Samples.Count == 0)
+        {
+            return null;
+        }
+
+        return Samples.Max(s => s.Value);
+    }
+
     public double? Percentile(double percent)
     {
         if (percent is <= 0 or > 100)
