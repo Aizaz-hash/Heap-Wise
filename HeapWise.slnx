@@ -3,9 +3,11 @@
     <Project Path="lab/NativeMemoryLab/NativeMemoryLab.csproj" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/HeapWise.Collectors/HeapWise.Collectors.csproj" />
     <Project Path="src/HeapWise.Core/HeapWise.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/HeapWise.Collectors.Tests/HeapWise.Collectors.Tests.csproj" />
     <Project Path="tests/HeapWise.Core.Tests/HeapWise.Core.Tests.csproj" />
   </Folder>
 </Solution>

@@ -1,0 +1,37 @@
+﻿apiVersion: v1
+kind: Service
+metadata:
+  name: memlab-stateful
+spec:
+  clusterIP: None
+  selector:
+    app: memlab-stateful
+  ports:
+    - port: 8080
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: memlab-stateful
+spec:
+  serviceName: memlab-stateful
+  replicas: 1
+  selector:
+    matchLabels:
+      app: memlab-stateful
+  template:
+    metadata:
+      labels:
+        app: memlab-stateful
+    spec:
+      containers:
+        - name: api
+          image: memlab:1
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DOTNET_gcServer
+              value: "0"
+          resources:
+            limits:
+              memory: 256Mi

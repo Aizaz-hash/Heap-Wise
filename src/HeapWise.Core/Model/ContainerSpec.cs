@@ -2,5 +2,11 @@
 
 public sealed record ContainerSpec(string Name, string Image, ContainerResources Resources, IReadOnlyDictionary<string, string> Environment)
 {
-    public GCSettings Gc => GCSettings.FromEnvironment(Environment);
+    public GCSettings Gc
+    {
+        get
+        {
+            return GCSettings.FromEnvironment(Environment);
+        }
+    }
 }

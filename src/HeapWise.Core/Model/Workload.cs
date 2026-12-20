@@ -2,5 +2,11 @@
 
 public sealed record Workload(WorkloadKind Kind, string Namespace, string Name, int Replicas, IReadOnlyList<ContainerSpec> Containers)
 {
-    public string Id => $"{Namespace}/{Kind}/{Name}";
+    public string Id
+    {
+        get
+        {
+            return $"{Namespace}/{Kind}/{Name}";
+        }
+    }
 }

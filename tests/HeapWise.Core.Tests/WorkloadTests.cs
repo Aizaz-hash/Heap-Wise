@@ -4,7 +4,12 @@ namespace HeapWise.Core.Tests.Model;
 
 public class WorkloadTests
 {
-    private static ContainerSpec CreateContainer(Dictionary<string, string> environment) => new("api", "shop/api:1.0", new ContainerResources(null, 536870912, null, 1), environment);
+    private static ContainerSpec CreateContainer(Dictionary<string, string> environment)
+    {
+        var resources = new ContainerResources(null, 536870912, null, 1);
+
+        return new ContainerSpec("api", "shop/api:1.0", resources, environment);
+    }
 
     [Fact]
     public void ContainerSpec_Gc_ReadsItsEnvironment()
